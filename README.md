@@ -10,6 +10,8 @@ it, and only then offers a short guided breathing break. When the break ends it
 compares the numbers before and after and tells you the truth: it helped, it did
 not, or there was no clear change. Then it adapts.
 
+![Ready to start](docs/screenshot-idle.png)
+
 ![The session running](docs/screenshot-monitoring.png)
 
 ![A break, with the circle following the measured chest trace](docs/screenshot-break.png)

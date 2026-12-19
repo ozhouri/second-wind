@@ -26,6 +26,7 @@ html,
 body {
   margin: 0;
   height: 100%;
+  overflow: hidden;
   background: radial-gradient(1200px 700px at 20% -10%, #12263a 0%, var(--bg) 55%);
   color: var(--ink);
   font-family: ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, system-ui, sans-serif;
@@ -150,8 +151,8 @@ body {
 .main {
   display: grid;
   grid-template-rows: auto 1fr auto auto;
-  padding: 26px 34px 22px;
-  gap: 18px;
+  padding: 22px 32px 16px;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -194,7 +195,7 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 300px;
+  min-height: 280px;
   padding-bottom: 34px;
 }
 

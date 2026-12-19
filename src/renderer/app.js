@@ -238,6 +238,10 @@
       cue = 'measuring';
     } else if (s && s.state === 'verify') {
       cue = 'checking';
+    } else if (s && s.state === 'summary') {
+      cue = 'done';
+    } else {
+      cue = 'ready';
     }
 
     els.orb.style.transform = `scale(${scale.toFixed(3)})`;
@@ -280,7 +284,20 @@
     }, 1000 / speed);
   }
 
+  const idleSnapshot = {
+    state: 'idle',
+    elapsedMs: 0,
+    history: [],
+    score: 0,
+    breaks: [],
+    breakCount: 0,
+    note: '',
+    baseline: null,
+    paused: false,
+  };
+
   if (bridge) {
+    render(idleSnapshot);
     bridge.onUpdate(render);
     bridge.getInfo().then((info) => {
       if (!info.apiKeyPresent) {

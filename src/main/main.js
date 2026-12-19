@@ -6,7 +6,7 @@
  * The renderer never sees a video frame and never talks to the network.
  */
 
-import { app, BrowserWindow, dialog, ipcMain } from 'electron';
+import { app, BrowserWindow, Menu, dialog, ipcMain } from 'electron';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createSession } from '../core/session.js';
@@ -169,6 +169,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  Menu.setApplicationMenu(null); // no menu bar: this is a single-purpose window
   store = createStore(app.getPath('userData'));
 
   ipcMain.handle('app:info', () => ({
