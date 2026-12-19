@@ -16,6 +16,8 @@ not, or there was no clear change. Then it adapts.
 
 ![A break, with the circle following the measured chest trace](docs/screenshot-break.png)
 
+![The session summary](docs/screenshot-summary.png)
+
 ## What it measures, and what it does not
 
 It uses the [Presage SmartSpectra SDK](https://presagetech.com/smartspectra-sdk)

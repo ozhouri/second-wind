@@ -451,6 +451,50 @@ body {
   color: var(--ink-faint);
 }
 
+.summary-card[hidden] {
+  display: none;
+}
+
+.summary-grid {
+  display: flex;
+  gap: 34px;
+  margin: 10px 0 8px;
+}
+
+.summary-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-grid span {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.summary-grid small {
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.summary-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-dim);
+  display: grid;
+  gap: 4px;
+}
+
+.summary-list li span {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- footer ---------- */
 
 .foot {

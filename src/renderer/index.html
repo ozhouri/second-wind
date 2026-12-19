@@ -81,7 +81,20 @@
             <div class="delta" id="d-hrv">baseline --</div>
           </article>
 
-          <article class="card wide">
+          <article class="card wide summary-card" id="summary-card" hidden>
+            <div class="card-row">
+              <h2>Session summary</h2>
+              <div class="delta" id="summary-length"></div>
+            </div>
+            <div class="summary-grid">
+              <div><span id="summary-breaks">0</span><small>breaks</small></div>
+              <div><span id="summary-recovered">0</span><small>helped</small></div>
+              <div><span id="summary-flat">0</span><small>no clear change</small></div>
+            </div>
+            <ul class="summary-list" id="summary-list"></ul>
+          </article>
+
+          <article class="card wide" id="load-card">
             <div class="card-row">
               <h2>Load</h2>
               <div class="delta" id="d-load">within your baseline</div>

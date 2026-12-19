@@ -38,6 +38,13 @@
     traceLine: $('trace-line'),
     demoFlag: $('demo-flag'),
     keyWarning: $('key-warning'),
+    summaryCard: $('summary-card'),
+    loadCard: $('load-card'),
+    summaryLength: $('summary-length'),
+    summaryBreaks: $('summary-breaks'),
+    summaryRecovered: $('summary-recovered'),
+    summaryFlat: $('summary-flat'),
+    summaryList: $('summary-list'),
     toast: $('toast'),
   };
 
@@ -175,10 +182,12 @@
     // Rail summary.
     setText(els.railBreaks, String(s.breakCount || 0));
     setText(els.railBreaksLabel, s.breakCount === 1 ? 'break' : 'breaks');
-    const verdictLabel = s.lastVerdict
-      ? s.lastVerdict.verdict === 'recovered'
+    const lastBreak = (s.breaks || [])[s.breaks.length - 1] || null;
+    const lastVerdict = s.lastVerdict || (lastBreak ? { verdict: lastBreak.verdict } : null);
+    const verdictLabel = lastVerdict
+      ? lastVerdict.verdict === 'recovered'
         ? 'last break helped'
-        : s.lastVerdict.verdict === 'worse'
+        : lastVerdict.verdict === 'worse'
           ? 'last break did not help'
           : 'no clear change'
       : 'no break yet';
@@ -197,6 +206,29 @@
       els.verdict.className = `verdict ${v.verdict === 'recovered' ? 'good' : v.verdict === 'worse' ? 'warn' : ''}`;
     } else {
       els.verdict.hidden = true;
+    }
+
+    // Summary: the load card gives way to what the session actually found.
+    const isSummary = s.state === 'summary';
+    els.summaryCard.hidden = !isSummary;
+    els.loadCard.hidden = isSummary;
+    if (isSummary) {
+      const minutes = Math.max(1, Math.round((s.elapsedMs || 0) / 60000));
+      els.summaryLength.textContent = `${minutes} minute${minutes === 1 ? '' : 's'} of work`;
+      els.summaryBreaks.textContent = String(s.breakCount || 0);
+      const recovered = (s.breaks || []).filter((entry) => entry.verdict === 'recovered').length;
+      const flat = (s.breaks || []).filter((entry) => entry.verdict === 'flat').length;
+      els.summaryRecovered.textContent = String(recovered);
+      els.summaryFlat.textContent = String(flat);
+      els.summaryList.innerHTML = (s.breaks || [])
+        .map((entry) => {
+          const before = entry.before === null ? '--' : entry.before.toFixed(1);
+          const after = entry.after === null ? '--' : entry.after.toFixed(1);
+          const label =
+            entry.verdict === 'recovered' ? 'helped' : entry.verdict === 'worse' ? 'did not help' : 'no clear change';
+          return `<li>${Math.round(entry.startedAt / 60000)} min · ${before} → ${after} br/min · <span>${label}</span></li>`;
+        })
+        .join('');
     }
 
     // Break: the orb becomes the pacer, everything else steps back.
