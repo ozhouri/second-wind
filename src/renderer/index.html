@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Second Wind</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="mark">Second<span>Wind</span></div>
+
+        <div class="rail-block rail-block-pill">
+          <div class="state-pill" id="state-pill">Ready</div>
+          <div class="timer" id="timer">00:00</div>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-label">Today</div>
+          <div class="rail-stat"><span id="rail-breaks">0</span> <span id="rail-breaks-label">breaks</span></div>
+          <div class="rail-stat"><span id="rail-verdict">-</span></div>
+        </div>
+
+        <div class="rail-foot">
+          <div class="badge" id="privacy-badge">On this device</div>
+          <div class="badge ghost">Telemetry off</div>
+          <div class="demo-flag" id="demo-flag" hidden>Demo data</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="head">
+          <div>
+            <h1 id="headline">Calibrating your baseline</h1>
+            <p id="subline">Sit still, face and chest in view.</p>
+          </div>
+          <div class="camera-dot" id="camera-dot" title="Camera active"></div>
+        </header>
+
+        <section class="stage">
+          <div class="orb" id="orb">
+            <div class="orb-halo"></div>
+            <div class="orb-core">
+              <div class="orb-value" id="orb-value">--</div>
+              <div class="orb-unit">breaths / min</div>
+              <div class="orb-cue" id="orb-cue">measuring</div>
+              <div class="orb-time" id="orb-time" hidden>0:40</div>
+            </div>
+          </div>
+          <svg class="stage-trace" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+            <polyline id="trace-line" points="" />
+          </svg>
+          <div class="verdict" id="verdict" hidden></div>
+          <button class="btn ghost break-end" id="btn-skip" hidden>End break</button>
+        </section>
+
+        <section class="metrics">
+          <article class="card">
+            <h2>Breathing rate</h2>
+            <div class="value"><span id="m-br">--</span><small>br/min</small></div>
+            <div class="delta" id="d-br">baseline --</div>
+            <svg class="spark" id="spark" viewBox="0 0 100 28" preserveAspectRatio="none">
+              <polyline id="spark-line" points="" />
+            </svg>
+          </article>
+
+          <article class="card">
+            <h2>Pulse</h2>
+            <div class="value"><span id="m-pulse">--</span><small>bpm</small></div>
+            <div class="delta" id="d-pulse">baseline --</div>
+          </article>
+
+          <article class="card">
+            <h2>HRV (RMSSD)</h2>
+            <div class="value"><span id="m-hrv">--</span><small>ms</small></div>
+            <div class="delta" id="d-hrv">baseline --</div>
+          </article>
+
+          <article class="card wide">
+            <div class="card-row">
+              <h2>Load</h2>
+              <div class="delta" id="d-load">within your baseline</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="load-fill"></div>
+              <div class="bar-mark" id="load-mark" title="break threshold"></div>
+            </div>
+            <div class="bar-scale"><span>calm</span><span>break threshold</span></div>
+          </article>
+        </section>
+
+        <footer class="foot">
+          <div class="controls">
+            <button class="btn primary" id="btn-primary">Start session</button>
+            <button class="btn ghost" id="btn-file">Use a video file</button>
+          </div>
+          <p class="limits">
+            General wellness only. Not a medical device, and it does not diagnose or treat anything.
+            It measures drift from your own baseline, on this machine, and keeps nothing but a summary.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="mock-snapshots.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

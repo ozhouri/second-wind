@@ -1,0 +1,24 @@
+{
+  "name": "second-wind",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A work-session companion that reads breathing and pulse from a webcam and decides when a break is actually needed, then checks whether the break worked.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "harness": "node tools/harness.mjs",
+    "mock": "node tools/harness.mjs --mock"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
