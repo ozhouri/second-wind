@@ -74,14 +74,13 @@ The camera path and the video-file path are the same code: the only difference i
 
 ## Consent and Data Handling
 
-- **The camera is off until you press Start**, and the window shows a live indicator while it is on.
-- **The app never displays the camera image.** There is no preview, so a screen recording of it shows numbers and nothing else: no face, no room, no video of anyone. That is why the demo is a screen recording.
-- **Everything runs on the machine.** No frame is stored, uploaded or sent anywhere. There is no network code in the project at all.
-- **SDK telemetry is off**, explicitly (`enableTelemetry: false`), and there is no code path that turns it on.
-- **The only thing kept** is one small JSON file of session summaries: minutes, break count, before/after numbers, verdicts. No frames, no images, no face data, nothing identifying. It stays on the machine and can be deleted at any time.
-- **You can stop at any time** with one button, and a break can be ended early.
-- **The app pauses itself** when you leave the frame, so it never draws conclusions from an empty room.
-- **No AI service is called** and nothing is shared with any third party.
+- The camera is off until you press Start, and a live indicator shows while it is on.
+- **No image or video leaves the machine.** The SDK processes frames on the device, and the app never displays, stores or transmits them. There is no camera preview, so a screen recording of it shows numbers and nothing else: no face, no room, no footage of anyone.
+- **What does leave the machine, and why.** The SDK authenticates the app and the device with Presage (app credentials, an attestation token, a hashed device identifier, the SDK version, and the IP address of the request) and receives its models that way. While a session runs it also sends the numbers it derives on the device, pulse rate, heart-rate variability and breathing rate, with a session identifier, to Presage's analytics service, which turns them into a short written check-in. That happens once as each signal stabilises and then about once a minute, and it cannot currently be switched off in the SDK. No images, video, audio or facial data are part of those requests.
+- **SDK telemetry is off.** The SDK's own session summaries and device diagnostics are on by default; this app disables them explicitly (`enableTelemetry: false`) and there is no code path that turns them back on.
+- **The app itself makes no network requests of its own.** The only file it writes is one small JSON summary of sessions on the machine: minutes, break count, before/after numbers, verdicts. No frames, no images, no face data, nothing identifying, and it can be deleted at any time.
+- You can stop at any time with one button, and a break can be ended early.
+- The app pauses itself when you leave the frame, so it never draws conclusions from an empty room.
 
 ## What it is not
 
@@ -90,3 +89,5 @@ Second Wind measures pulse rate, breathing rate, chest breathing motion and hear
 ## What I learned
 
 The hard part was not reading the signals, it was deciding when *not* to act. A single bad frame must never trigger a break, a rising number is not the same as a rising trend, and a break that did not help should say so rather than being quietly dropped from the summary. Most of the work went into the thresholds and the honesty of the verdict.
+
+I built this with an AI assistant working under my direction. The challenge rules allow that, and I would rather say so than leave it out.
