@@ -6,3 +6,6 @@ sessions/
 *.mp4
 *.mov
 .env
+src/main/baked-key.js
+dist/
+build/

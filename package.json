@@ -13,12 +13,45 @@
     "start": "electron .",
     "test": "node --test test/*.test.js",
     "harness": "node tools/harness.mjs",
-    "mock": "node tools/harness.mjs --mock"
+    "mock": "node tools/harness.mjs --mock",
+    "build:win": "node tools/bake-key.mjs && electron-builder --win portable --x64"
   },
   "dependencies": {
     "@smartspectra/node-sdk": "^3.5.0"
   },
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.secondwind.app",
+    "productName": "Second Wind",
+    "copyright": "MIT licensed. Built by Omar Zhouri.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/node_modules/@smartspectra/node-sdk-darwin-arm64/**",
+      "!**/node_modules/@smartspectra/node-sdk-linux-*/**"
+    ],
+    "asarUnpack": [
+      "**/node_modules/@smartspectra/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SecondWind.exe"
+    }
   }
 }

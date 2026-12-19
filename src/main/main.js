@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { createSession } from '../core/session.js';
 import { createStore } from '../core/store.js';
 import { createSdkSource } from '../adapters/smartspectra.js';
+import { BAKED_API_KEY } from './baked-key.js';
 
 let window = null;
 let source = null;
@@ -22,7 +23,10 @@ let lastSnapshot = null;
 let lastError = null;
 
 function readApiKey() {
+  // 1. the environment (development)
   if (process.env.SMARTSPECTRA_API_KEY) return process.env.SMARTSPECTRA_API_KEY.trim();
+  // 2. the key baked in at build time (the double-click build)
+  if (BAKED_API_KEY) return BAKED_API_KEY.trim();
   try {
     const configPath = join(app.getPath('userData'), 'config.json');
     if (existsSync(configPath)) {
