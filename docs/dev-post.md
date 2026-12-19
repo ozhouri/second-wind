@@ -55,6 +55,9 @@ This is the part I care most about, so it is in the app and not only in this pos
 
 - **The camera is off until you press Start**, and the window shows a live
   indicator while it is on.
+- **The app never displays the camera image.** There is no preview, so a screen
+  recording of it shows numbers and nothing else: no face, no room, no video of
+  anyone. The demo below is a screen recording for that reason.
 - **Everything runs on the machine.** No frame is stored, uploaded or sent
   anywhere. There is no network code in the project at all.
 - **SDK telemetry is off**, explicitly (`enableTelemetry: false`), and there is

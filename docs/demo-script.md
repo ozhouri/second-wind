@@ -16,7 +16,12 @@ numbers on screen.
 | 2:15 | Repo, README, tests running | "Same core in the headless harness, thirty tests, and a video-file path that is the same code as the camera." |
 | 2:25 | Title card | "Second Wind." |
 
-Recording notes: 1280x800 or larger, 30fps, system audio off, cursor hidden after
-the first click, no personal notifications visible, and the room light on the
-face. If a real camera is not available, run the app on a recorded clip and say
-so in the post.
+Recording notes: this is a **screen recording**, not a camera recording. The app
+never shows the camera image, so no face appears in the video and none needs to.
+1280x800 or larger, 30fps, system audio off, cursor hidden after the first click,
+no personal notifications visible, and even light on the face (the camera needs
+it; the video does not show it).
+
+The demo must be a live camera run. The challenge prompt asks for "real-time
+human signals captured through a camera", so a clip run through the file input is
+not a substitute: it is fine for development and testing, not for the entry.
