@@ -37,6 +37,7 @@
     orbTime: $('orb-time'),
     traceLine: $('trace-line'),
     demoFlag: $('demo-flag'),
+    keyWarning: $('key-warning'),
     toast: $('toast'),
   };
 
@@ -300,9 +301,7 @@
     render(idleSnapshot);
     bridge.onUpdate(render);
     bridge.getInfo().then((info) => {
-      if (!info.apiKeyPresent) {
-        toast('No SmartSpectra API key yet. Set SMARTSPECTRA_API_KEY to measure.');
-      }
+      if (!info.apiKeyPresent) els.keyWarning.hidden = false;
       if (info.lastSnapshot) render(info.lastSnapshot);
     });
   } else {
