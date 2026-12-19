@@ -70,14 +70,26 @@ States: `idle → calibrating → monitoring → break → verify → monitoring
 
 ## Privacy
 
-- Everything is processed **on this machine**. No video frame is stored, uploaded
-  or sent anywhere.
+- **No image or video leaves the machine.** The SDK processes frames on the
+  device and does not send them to Presage; the app never displays, stores or
+  transmits them either.
+- **The SDK does talk to Presage, and this is what it sends.** To authenticate the
+  app and the device and to receive its models, it sends app credentials, an
+  attestation token, a hashed device identifier, the SDK version and the request's
+  IP address. While a session runs it also sends the numbers it derives on the
+  device (pulse rate, heart-rate variability, breathing rate) with a session
+  identifier, so Presage's analytics service can produce a written check-in. That
+  cannot currently be switched off in the SDK. No images, video, audio or facial
+  data are part of those requests. Source: Presage's SDK privacy policy,
+  https://presagetech.com/legal/privacy-policy
 - SDK telemetry is **off** (`enableTelemetry: false`), and there is no code path
-  that turns it on.
-- The app keeps one small JSON file of session summaries: minutes, break count,
-  before/after numbers, verdicts. No frames, no images, no face data.
-- There is no network code in this project at all. Search for `fetch(` and you
-  will find nothing.
+  that turns it on. Telemetry is the separate session-summary and device-diagnostic
+  stream, which is on by default in the SDK.
+- **The app itself makes no network requests.** There is no `fetch(` anywhere in
+  `src/`. The only file it writes is one small JSON summary of sessions: minutes,
+  break count, before/after numbers, verdicts. No frames, no images, no face data.
+- The app needs a working internet connection, because the SDK's authentication
+  and model delivery are server requests.
 
 ## Requirements
 
