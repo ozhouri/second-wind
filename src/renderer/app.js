@@ -339,7 +339,19 @@
       if (info.lastSnapshot) render(info.lastSnapshot);
     });
   } else {
-    startMock();
+    // No bridge means this file is being opened outside the desktop app. The
+    // replay is for looking at the layout, so it only runs when it is asked for
+    // explicitly (?demo=1, or a frozen frame with ?t=). A packaged build never
+    // takes this path: its window always has the preload bridge.
+    const params = new URLSearchParams(location.search);
+    if (params.get('demo') === '1' || params.has('t')) {
+      startMock();
+    } else {
+      els.keyWarning.textContent =
+        'This build needs the desktop app. Open Second Wind from its application window.';
+      els.keyWarning.hidden = false;
+      els.btnPrimary.disabled = true;
+    }
   }
 
   els.btnPrimary.addEventListener('click', () => {
