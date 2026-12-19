@@ -35,3 +35,10 @@ test('the break ends when the hold time is up', () => {
   assert.equal(pacer.update(frame(0.5), 4_999).done, false);
   assert.equal(pacer.update(frame(0.5), 5_000).done, true);
 });
+
+test('an absurd start rate is clamped instead of trusted', () => {
+  const pacer = createPacer({ startRate: 200, targetRate: 40 });
+  const state = pacer.update(frame(0.5), 0);
+  assert.ok(state.currentRate <= 30);
+  assert.ok(state.currentRate >= 4);
+});

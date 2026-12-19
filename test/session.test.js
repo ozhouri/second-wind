@@ -122,3 +122,19 @@ test('a break can be ended early and is still verified', () => {
   assert.equal(session.state, STATE.MONITORING);
   assert.equal(session.snapshot().breaks.length, 1);
 });
+
+test('no break is proposed during calibration, however high the signal', () => {
+  const session = createSession({ calibrationMs: 30_000, minBaselineSamples: 5, highHoldMs: 1_000 });
+  session.start(0);
+  for (let t = 0; t < 25; t += 1) session.pushFrame(frame(t, { breathingRate: 24, pulseRate: 90, hrvRmssd: 20 }));
+  assert.equal(session.state, STATE.CALIBRATING);
+});
+
+test('a break can be recovered on HRV alone, with no breathing reading', () => {
+  const pre = [frame(0, { breathingRate: null, hrvRmssd: 28 })];
+  const post = [frame(1, { breathingRate: null, hrvRmssd: 38 })];
+  const result = compareBreak(pre, post);
+  assert.equal(result.verdict, 'recovered');
+  assert.equal(result.deltaBreathing, null);
+  assert.ok(result.deltaHrvPct > 30);
+});

@@ -121,7 +121,7 @@ node tools/harness.mjs --file face.mp4 --json     # machine-readable summary
 npm test
 ```
 
-30 tests cover the frame normaliser, the baseline, the load score (including
+35 tests cover the frame normaliser, the baseline, the load score (including
 "one bad frame must not move it"), the pacer, the session state machine
 (hold period, cooldown, presence pause, early break, maximum session) and local
 storage. They use synthetic frames, so they need no camera and no API key.
@@ -137,6 +137,19 @@ google-chrome --headless=new --window-size=1280,800 \
 interface labels it **Demo data**. The snapshots are produced by
 `node tools/make-snapshots.mjs`, which runs the real session code over
 `src/core/mock.js`.
+
+## When something looks wrong
+
+- **"No SmartSpectra API key yet"** — the key is read from `SMARTSPECTRA_API_KEY`
+  or from `config.json` in the app's user-data folder. Restart after setting it.
+- **"Baseline too noisy"** — hold still, put a light in front of you, and let it
+  keep collecting; it will not invent a baseline from a scattered signal.
+- **"Paused: no face in frame"** — the app stops drawing conclusions when nobody
+  is there. Sit back in frame and it resumes.
+- **The frame rate is too low** — the SDK stops a measurement it cannot trust and
+  the app shows the error. Close other camera apps and try again.
+- **The break never comes** — that is the app working: load has to stay above the
+  threshold for 30 seconds, and the cooldown blocks a second break for 10 minutes.
 
 ## Layout
 

@@ -45,3 +45,16 @@ test('a corrupt file falls back to empty instead of crashing', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('sessions come back newest first', () => {
+  const dir = tempDir();
+  try {
+    const store = createStore(dir);
+    store.saveSession({ startedAt: 1 });
+    store.saveSession({ startedAt: 2 });
+    const sessions = store.listSessions();
+    assert.equal(sessions[0].startedAt, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

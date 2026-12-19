@@ -129,6 +129,8 @@
     const loadLabel =
       s.state === 'idle'
         ? 'waiting for a session'
+        : s.state === 'break' || s.state === 'verify'
+          ? 'held while the break is measured'
         : s.score >= 0.9
           ? `high for ${Math.round((s.highForMs || 0) / 1000)}s`
           : s.score >= 0.45

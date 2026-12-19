@@ -35,3 +35,12 @@ test('falling HRV counts as rising load', () => {
 test('a tracker refuses to start without a baseline', () => {
   assert.throws(() => createLoadTracker({ baseline: { breathingRate: null } }));
 });
+
+test('the score comes back down when the person settles', () => {
+  const tracker = createLoadTracker({ baseline });
+  for (let i = 0; i < 40; i += 1) tracker.push(frame({ breathingRate: 20, pulseRate: 78, hrvRmssd: 30 }));
+  const high = tracker.score;
+  for (let i = 0; i < 60; i += 1) tracker.push(frame({ breathingRate: 14, pulseRate: 68, hrvRmssd: 42 }));
+  assert.ok(tracker.score < high - 0.5, `expected the score to fall, ${high} -> ${tracker.score}`);
+  assert.ok(Math.abs(tracker.score) < 0.3);
+});

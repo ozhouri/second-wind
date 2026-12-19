@@ -142,7 +142,7 @@ export function createSession(config = {}) {
     verifyFrames = [];
     verifyStartedAt = at;
     setState(STATE.VERIFY, at);
-    note = 'Checking whether that helped';
+    note = 'Comparing the thirty seconds before the break with thirty after';
   }
 
   function finishVerify(at) {
