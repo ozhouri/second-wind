@@ -47,7 +47,7 @@ Thirty-five tests cover the signal logic and the state machine, and they need ne
 npm test
 ```
 
-On Windows there is also a portable single-file build, so nothing has to be installed.
+On Windows there is also a portable build that needs no installation: unzip it and run the exe.
 
 ## How It Uses the SmartSpectra Signal
 
